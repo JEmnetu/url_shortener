@@ -1,13 +1,27 @@
 services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:3001:3000"
+    environment:
+      DATABASE_URL: "postgres://app:secret@db:5432/urls"
+    depends_on:
+      db:
+        condition: service_healthy
   db:
     image: postgres:18
     ports:
       - "127.0.0.1:5432:5432"
     environment:
-      POSTGRES_USER: app
-      POSTGRES_PASSWORD: secret
-      POSTGRES_DB: urls
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
     volumes:
       - url-postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: "pg_isready -U app -d urls"
+      interval: 5s
+      timeout: 3s
+      retries: 5
 volumes:
   url-postgres-data:
