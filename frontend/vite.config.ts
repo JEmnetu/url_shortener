@@ -14,6 +14,10 @@ export default defineConfig({
         target: "http://localhost:3001",
         changeOrigin: true,
       },
+      "^/[A-Za-z0-9]{5,8}$": {
+        target: "http://localhost:3001",
+        changeOrigin: true,
+      },
     },
   },
 });
