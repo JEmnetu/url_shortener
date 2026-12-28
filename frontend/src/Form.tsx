@@ -1,7 +1,12 @@
 import { useState } from "react";
 import { createLink } from "./api/api";
+import type { Link } from "../types/types";
 
-export default function Form({ onCreated }) {
+interface HandleCopyProps {
+  onCreated: (link: Link) => void;
+}
+
+export default function Form({ onCreated }: HandleCopyProps) {
   const handleSubmit = async () => {
     console.log(url);
     try {
