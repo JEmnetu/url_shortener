@@ -2,6 +2,7 @@ import { useState } from "react";
 import { createLink } from "./api/api";
 import type { Link } from "../types/types";
 
+// fix this
 interface HandleCopyProps {
   onCreated: (link: Link) => void;
 }
@@ -11,7 +12,7 @@ export default function Form({ onCreated }: HandleCopyProps) {
     console.log(url);
     try {
       setLoading(true);
-      await createLink(url);
+      //   await createLink(url);
       onCreated(await createLink(url));
     } catch (err) {
       setLoading(false);
@@ -38,6 +39,7 @@ export default function Form({ onCreated }: HandleCopyProps) {
           placeholder="Enter URL"
           onChange={(e) => {
             e.preventDefault();
+            setError(null);
             setUrl(e.target.value);
           }}
         />

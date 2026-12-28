@@ -1,6 +1,7 @@
 const express = require("express");
 const { Pool } = require("pg");
 const { randomInt } = require("node:crypto");
+const path = require("node:path");
 const port = process.env.PORT || 3000;
 
 const app = express();
@@ -71,6 +72,8 @@ app.get("/api/links", async (req, res, next) => {
   }
 });
 
+app.use(express.static(path.join(__dirname, "static")));
+
 app.get("/:code", async (req, res, next) => {
   try {
     const { rows } = await pool.query(
@@ -86,10 +89,6 @@ app.get("/:code", async (req, res, next) => {
   } catch (err) {
     next(err);
   }
-});
-
-app.get("/", (req, res) => {
-  res.send("Hello World");
 });
 
 app.post("/api/links", async (req, res, next) => {
